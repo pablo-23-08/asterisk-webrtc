@@ -1,0 +1,59 @@
+1-Installer Docker
+	sudo apt update
+	sudo apt install -y docker.io
+	sudo systemctl enable docker
+	sudo systemctl start docker
+
+2-Créaton répertoire projet
+	mkdir asterisk-webrtc
+	cd asterisk-webrtc
+
+3-Création du fichier docker-compose.yml
+	services:
+	  asterisk:
+	    image: mlan/asterisk
+	    container_name: asterisk
+	    ports:
+	      - "5060:5060/udp"
+	      - "8089:8089"
+	      - "10000-10100:10000-10100/udp"
+	    volumes:
+	      - ./config:/etc/asterisk
+	    restart: always
+
+4-Ajouter le dépôt OFFICIEL Docker
+Ubuntu 24.04 n’a pas le plugin par défaut, donc on ajoute le repo Docker.
+	sudo apt update
+	sudo apt install -y ca-certificates curl gnupg
+
+Ajouter la clé
+	sudo install -m 0755 -d /etc/apt/keyrings
+	curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /etc/apt/keyrings/docker.gpg
+	sudo chmod a+r /etc/apt/keyrings/docker.gpg
+
+Ajouter le dépôt
+	echo \
+	"deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.gpg] \
+	https://download.docker.com/linux/ubuntu \
+	$(lsb_release -cs) stable" | \
+	sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+
+5-Installer Docker Compose V2 (PLUGIN)
+	sudo apt update
+	sudo apt install -y docker-compose-plugin
+
+6-Autoriser l'utilisateur à utiliser docker(sans sudo)
+Ajouter ton utilisateur au groupe docker
+	sudo usermod -aG docker pyh
+
+Redémarrer la session
+	newgrp docker
+
+Vérification
+	docker ps
+
+7-Lancement Asterisk
+	docker compose up -d
+
+8-Accéder à la console Asterisk
+	docker exec -it asterisk asterisk -rvvv

@@ -1,0 +1,67 @@
+nous somme trois à faire ce projet, voici les taches de chacun:
+Emiliah
+👾Frontend (React)
+- Créer la page de connexion (choix entre "101" et "102")
+- Développer les composants d’interface :
+👉🏼Liste des contacts (même statique)
+👉🏼Boutons "Appeler", "Répondre", "Raccrocher"
+👉🏼Indicateur visuel d’état ("en appel", "appel entrant", etc.)
+👉🏼Intégrer la balise <audio autoPlay> pour jouer le son reçu
+👉🏼Gérer les états React (useState) pour refléter l’état de l’appel
+
+
+👾Infrastructure (Asterisk) : 
+-Modifier au moins un fichier de configuration (ex: extensions.conf)
+-Lancer Asterisk en mode console (asterisk -rvvv) et observer les logs pendant un appel
+-Comprendre et expliquer le rôle de :
+pjsip.conf
+http.conf
+Certificat SSL
+👾WebRTC / Réseau
+-Lire, exécuter et comprendre le code WebRTC de Gabrielle
+-Modifier une petite partie de la logique WebRTC (ex: gestion de l’état "isInCall")
+-Tester un appel complet depuis ton navigateur vers un autre
+-Savoir expliquer :
+Ce qu’est une offre SDP
+Pourquoi on utilise OPUS
+Comment le navigateur se connecte à Asterisk via WSS
+
+Gabrielle
+👾Frontend (React):
+-Créer au moins un composant React (ex: CallModal ou CallStatus)
+-Gérer un état visuel lié à WebRTC (ex: "Appel entrant de 102")
+-Relier les événements WebRTC à l’interface (ex: activer le bouton "Raccrocher" quand l’appel commence)
+-Tester l’UI sur au moins 2 appareils (PC + téléphone)
+👾Infrastructure (Asterisk)
+-Comprendre la configuration SIP/WebRTC dans Asterisk
+-Valider que le codec est bien OPUS et le transport WSS
+-Proposer des ajustements si WebRTC échoue (ex: activer ice_support ou vérifier le certificat)
+-Savoir expliquer pourquoi chaque paramètre d’pjsip.conf est nécessaire pour WebRTC
+👾WebRTC / Réseau
+-Implémenter la connexion WebRTC (RTCPeerConnection)
+-Gérer navigator.mediaDevices.getUserMedia({ audio: true }) (accès micro)
+-Gérer les événements :
+ontrack → réception du flux audio
+onicecandidate → envoi des candidats à Asterisk
+-Établir la connexion vers Asterisk via wss://[IP]:8089/ws
+-Gérer les erreurs (micro refusé, timeout, codec incompatible)
+
+Pablo
+👾 WebRTC (ex: appel entrant)
+👾Infrastructure (Asterisk)
+-Installer et configurer Asterisk (avec Docker si possible)
+-Écrire/modifier :
+pjsip.conf (comptes 101/102, transport WSS, codecs)
+extensions.conf (règles d’appel)
+http.conf (activation WSS + certificat)
+-Générer un certificat SSL auto-signé
+-Tester avec un softphone (ex: Zoiper) avant de connecter React
+-Lire et interpréter les logs en temps réel pendant un appel
+WebRTC / Réseau
+-Étudier le fonctionnement de WebRTC : offre/réponse, candidats ICE
+-Comprendre comment le navigateur et Asterisk échangent des messages
+-Simuler un client WebRTC (via softphone ou script) pour valider la config
+-Savoir expliquer :
+Pourquoi WSS est obligatoire
+Quel rôle joue Asterisk dans l’appel
+Pourquoi le média passe par le serveur (pas P2P)
