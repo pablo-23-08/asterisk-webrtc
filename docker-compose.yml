@@ -5,8 +5,10 @@ services:
     container_name: asterisk
     ports:
       - "5060:5060/udp"
+      - "5060:5060/tcp"
+      - "8088:8088"
       - "8089:8089"
-      - "10000-10100:10000-10100/udp"
+      - "10000-20000:10000-20000/udp"
     volumes:
       - ./config:/etc/asterisk
     restart: always
